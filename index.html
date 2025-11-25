@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+         <a href="#" class="logo">My<span><strong>Portfolio</strong></span></a>
+
+       <input type="checkbox" id="menu-toggle">
+       <label for="menu-toggle" class="menu-icon">
+         <div class="bar"></div>
+         <div class="bar"></div>
+         <div class="bar"></div>
+       </label>
+       <nav id="nav-links"> <a href="#hero" class="active">Home</a>
+         <a href="#about">About</a>
+         <a href="#projects">Projects</a>
+         <a href="#contact">Contact</a>
+       </nav>
+
+   </header>
+
+    <main>
+
+        <section id="hero">
+            
+            <div class="text">
+            <h1><strong>Hi</strong>, I'm </h1>
+            <h2><span>Benahmed Mohamed Rayane</span></h2><br><br>
+            <p>beginner front-end devaloper,<br> curently studying HTML, CSS and JAVAscript <br>part of a 6 months packed web-dev formation.</p>
+            <a href="#projects"><button type="button" class="btn1">check my projects</button></a>
+            </div>
+            
+        </section>
+
+        <section id="about">
+            <h1>About</h1><br><br>
+            <p>I’m a web developer with a background in wrestle and hands-on experience in baking — a mix that taught me how to build things that actually work, not just look good. I enjoy turning ideas into functional, clean websites while constantly learning better ways to do it. Whether it’s designing layouts, writing efficient code, or finding practical solutions, I approach every project with curiosity and precision. Right now, I’m focused on sharpening my front-end skills and expanding into full-stack development.</p>
+        </section>
+
+        <section id="projects">
+            <h1>My Projects</h1><br><br>
+
+            <div class="cards">
+
+                <div class="card">
+                    <img src="./img/Capture d’écran_25-11-2025_93734_.jpeg" alt="">
+                    <br><br><h3>suits web site</h3>
+                    <p>A complete suit shop catering to a new generation of clients</p>
+                </div>
+                <div class="card">
+                    <img src="./img/WhatsApp Image ceratine.jpg" alt="">
+                    <br><br><h3>barber website</h3>
+                    <p>A dedicated barber with a passion for the craft</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section id="contact">
+            <div class="msg">
+            <h1>Contact Me</h1><br>
+            <input type="name" placeholder="your name"><br>
+            <input type="email" placeholder="your eamil"><br>
+            <textarea name="" id="" placeholder="message" rows="20" cols="40"></textarea>
+            <button type="button" class="btn2">Send</button>
+            </div>
+
+            <div class="socials">
+                <h2>Find me on</h2><br>
+                <div class="imgs">
+                <a href="https://www.facebook.com/share/17Siz6vUzK/?mibextid=wwXIfr"><img src="./img/—Pngtree—black facebook icon facebook logo_3584912.png" alt=""></a>
+                <a href="+213774501225"><img src="./img/whatsapp-black-logo-icon-wa-app-transparent-background-premium-social-media-design-for-digital-download-free-png.png" alt=""></a>
+                <a href="https://www.instagram.com/rayane.ben27?igsh=dDExN3hkNGE4eWFr"><img src="./img/—Pngtree—instagram icon instagram logo_3584911.png" alt=""></a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>&copy;2025_All rights reserved</footer>
+
+    
+    <script>
+  // 1. Get all links and sections
+  const links = document.querySelectorAll("nav a");
+  const sections = document.querySelectorAll("section");
+
+  // 2. Listen to scroll
+  window.addEventListener("scroll", function() {
+    let current = "";
+
+    // 3. Check which section is currently at the top of the viewport
+    sections.forEach(function(section) {
+      const sectionTop = section.offsetTop;
+      if (scrollY >= sectionTop - 70) { // 70 = navbar height
+        current = section.getAttribute("id");
+      }
+    });
+
+    // 4. Update active link
+    links.forEach(function(link) {
+      link.classList.remove("active");
+      if (link.getAttribute("href") === `#${current}`) {
+        link.classList.add("active");
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
